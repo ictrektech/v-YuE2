@@ -58,7 +58,7 @@
   },
   "profiles": [
     {
-      "name": "amd",
+      "name": "amd-cuda",
       "title": {
         "zh-CN": "AMD64 CUDA",
         "en": "AMD64 CUDA"
@@ -74,15 +74,16 @@
         ]
       },
       "conflicts": [
-        "amd-without-cuda",
-        "arm",
-        "arm-without-cuda",
-        "l4t",
-        "thor-spark"
+        "amd-cpu",
+        "arm-cuda",
+        "arm-cpu",
+        "jetson-orin",
+        "jetson-thor",
+        "dgx-spark"
       ]
     },
     {
-      "name": "amd-without-cuda",
+      "name": "amd-cpu",
       "title": {
         "zh-CN": "AMD64 CPU",
         "en": "AMD64 CPU"
@@ -95,15 +96,16 @@
         "arch": "amd64"
       },
       "conflicts": [
-        "amd",
-        "arm",
-        "arm-without-cuda",
-        "l4t",
-        "thor-spark"
+        "amd-cuda",
+        "arm-cuda",
+        "arm-cpu",
+        "jetson-orin",
+        "jetson-thor",
+        "dgx-spark"
       ]
     },
     {
-      "name": "arm",
+      "name": "arm-cuda",
       "title": {
         "zh-CN": "ARM64 CUDA",
         "en": "ARM64 CUDA"
@@ -120,15 +122,16 @@
         "device-type": "generic"
       },
       "conflicts": [
-        "amd",
-        "amd-without-cuda",
-        "arm-without-cuda",
-        "l4t",
-        "thor-spark"
+        "amd-cuda",
+        "amd-cpu",
+        "arm-cpu",
+        "jetson-orin",
+        "jetson-thor",
+        "dgx-spark"
       ]
     },
     {
-      "name": "arm-without-cuda",
+      "name": "arm-cpu",
       "title": {
         "zh-CN": "ARM64 CPU",
         "en": "ARM64 CPU"
@@ -141,15 +144,16 @@
         "arch": "arm64"
       },
       "conflicts": [
-        "amd",
-        "amd-without-cuda",
-        "arm",
-        "l4t",
-        "thor-spark"
+        "amd-cuda",
+        "amd-cpu",
+        "arm-cuda",
+        "jetson-orin",
+        "jetson-thor",
+        "dgx-spark"
       ]
     },
     {
-      "name": "l4t",
+      "name": "jetson-orin",
       "title": {
         "zh-CN": "Jetson / L4T",
         "en": "Jetson / L4T"
@@ -166,6 +170,7 @@
         "device-type": [
           {
             "any-of": [
+              "jetson-orin",
               "l4t",
               "jetson"
             ]
@@ -173,22 +178,23 @@
         ]
       },
       "conflicts": [
-        "amd",
-        "amd-without-cuda",
-        "arm",
-        "arm-without-cuda",
-        "thor-spark"
+        "amd-cuda",
+        "amd-cpu",
+        "arm-cuda",
+        "arm-cpu",
+        "jetson-thor",
+        "dgx-spark"
       ]
     },
     {
-      "name": "thor-spark",
+      "name": "jetson-thor",
       "title": {
-        "zh-CN": "Thor / Spark",
-        "en": "Thor / Spark"
+        "en": "Jetson Thor",
+        "zh-CN": "Jetson Thor"
       },
       "description": {
-        "zh-CN": "Thor / Spark 本地推理",
-        "en": "Thor / Spark local inference"
+        "zh-CN": "Jetson Thor 本地推理",
+        "en": "Jetson Thor local inference"
       },
       "caps": {
         "arch": "arm64",
@@ -198,19 +204,53 @@
         "device-type": [
           {
             "any-of": [
-              "thor-spark",
+              "jetson-thor",
               "thor",
+              "thor-spark"
+            ]
+          }
+        ]
+      },
+      "conflicts": [
+        "amd-cuda",
+        "amd-cpu",
+        "arm-cuda",
+        "arm-cpu",
+        "jetson-orin",
+        "dgx-spark"
+      ]
+    },
+    {
+      "name": "dgx-spark",
+      "title": {
+        "en": "DGX Spark",
+        "zh-CN": "DGX Spark"
+      },
+      "description": {
+        "zh-CN": "DGX Spark 本地推理",
+        "en": "DGX Spark local inference"
+      },
+      "caps": {
+        "arch": "arm64",
+        "software": [
+          "cuda"
+        ],
+        "device-type": [
+          {
+            "any-of": [
+              "dgx-spark",
               "spark"
             ]
           }
         ]
       },
       "conflicts": [
-        "amd",
-        "amd-without-cuda",
-        "arm",
-        "arm-without-cuda",
-        "l4t"
+        "amd-cuda",
+        "amd-cpu",
+        "arm-cuda",
+        "arm-cpu",
+        "jetson-orin",
+        "jetson-thor"
       ]
     }
   ],

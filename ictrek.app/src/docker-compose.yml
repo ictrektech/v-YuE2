@@ -3,7 +3,7 @@
     "v-yue2-amd": {
       "image": "${VYUE2_AMD_CUDA_IMAGE}",
       "profiles": [
-        "amd"
+        "amd-cuda"
       ],
       "restart": "unless-stopped",
       "init": true,
@@ -72,7 +72,7 @@
     "v-yue2-amd-without-cuda": {
       "image": "${VYUE2_AMD_IMAGE}",
       "profiles": [
-        "amd-without-cuda"
+        "amd-cpu"
       ],
       "restart": "unless-stopped",
       "init": true,
@@ -138,7 +138,7 @@
     "v-yue2-arm": {
       "image": "${VYUE2_ARM_CUDA_IMAGE}",
       "profiles": [
-        "arm"
+        "arm-cuda"
       ],
       "restart": "unless-stopped",
       "init": true,
@@ -207,7 +207,7 @@
     "v-yue2-arm-without-cuda": {
       "image": "${VYUE2_ARM_IMAGE}",
       "profiles": [
-        "arm-without-cuda"
+        "arm-cpu"
       ],
       "restart": "unless-stopped",
       "init": true,
@@ -273,7 +273,7 @@
     "v-yue2-l4t": {
       "image": "${VYUE2_L4T_IMAGE}",
       "profiles": [
-        "l4t"
+        "jetson-orin"
       ],
       "restart": "unless-stopped",
       "init": true,
@@ -342,7 +342,8 @@
     "v-yue2-thor-spark": {
       "image": "${VYUE2_THOR_IMAGE}",
       "profiles": [
-        "thor-spark"
+        "jetson-thor",
+        "dgx-spark"
       ],
       "restart": "unless-stopped",
       "init": true,

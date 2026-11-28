@@ -1,5 +1,7 @@
 # v-YuE2 __APP_VERSION__
 
+从旧版升级时保留原存储，并显式选择原后端对应的标准 Profile。`amd` → `amd-cuda`、`amd-without-cuda` → `amd-cpu`、`arm` → `arm-cuda`、`arm-without-cuda` → `arm-cpu`、`l4t` → `jetson-orin`、`thor-spark` → `jetson-thor`。 旧 `thor-spark` 在已报告 Spark 设备标识的节点上可选 `dgx-spark`。 API 升级显式传入新 `profiles`，回退时选回旧版本对应选项。应用 API 保持一致。
+
 在 VOS 的「应用管理 → 应用抽屉 → v-YuE2」分组中打开「API 文档」。
 
 免费本地歌曲创作工作台。安装包及镜像不含模型。请在 VOS 中打开应用，确认各模型许可后，由有模型管理权限的账户通过 V-Scheduler 从 vivibit 的 ModelScope 下载。个人创作者特许不等于企业商用授权。作品与设置按账户隔离；共享模型在 V-Scheduler 管理。

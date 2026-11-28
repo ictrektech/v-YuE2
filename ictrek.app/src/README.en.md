@@ -1,5 +1,7 @@
 # v-YuE2 __APP_VERSION__
 
+Keep app storage when upgrading and explicitly select the matching canonical Profile. `amd` → `amd-cuda`, `amd-without-cuda` → `amd-cpu`, `arm` → `arm-cuda`, `arm-without-cuda` → `arm-cpu`, `l4t` → `jetson-orin`, `thor-spark` → `jetson-thor`. On a device that reports DGX Spark, select `dgx-spark` for the old `thor-spark`. Provide the new `profiles` explicitly for API upgrades. Select the matching old Profile on rollback. Application APIs stay the same.
+
 In VOS, open **Application Management → App Drawer → v-YuE2 → API documentation**.
 
 Free local song studio. No weights are bundled. Open through VOS, review model licenses, then let a model administrator request selected downloads through V-Scheduler from vivibit on ModelScope. Individual creator permission is not company commercial authorization. Songs and settings are private per account; shared models are managed in V-Scheduler.
