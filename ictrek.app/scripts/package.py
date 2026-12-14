@@ -207,6 +207,8 @@ def package(version: str, stage: Path) -> Path:
         for name in members:
             archive.add(stage / name, arcname=name)
     output = DIST / f"v_yue2_{version}_pull.tar"
+    from check_offline import check
+    check(app_tar)
     payload = app_tar.read_bytes()
     info = tarfile.TarInfo("app.tar.gz")
     info.size = len(payload)

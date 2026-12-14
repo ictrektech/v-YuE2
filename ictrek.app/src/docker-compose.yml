@@ -36,7 +36,23 @@
         "NVIDIA_DRIVER_CAPABILITIES": "compute,utility"
       },
       "volumes": [
-        "${VOS_APP_STORAGE_PATH}/data:/data",
+        {
+          "type": "bind",
+          "source": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "target": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${VOS_APP_STORAGE_PATH}/data",
+          "target": "/data",
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        "storage-check:/vos-check",
         "${MODEL_HUB_SHARED_MODELS_PATH:-/data/vos_workspace/model_hub}:/modelhub:ro"
       ],
       "healthcheck": {
@@ -67,7 +83,17 @@
       "runtime": "nvidia",
       "cpus": 8,
       "mem_limit": "32g",
-      "memswap_limit": "32g"
+      "memswap_limit": "32g",
+      "pull_policy": "missing",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "fail() { echo 'VOS storage not ready: check the original data mount' >&2; exit 1; }\n# Reject read-only mounts and an unmounted /share on the root filesystem.\nawk '$$5 == \"/data\" && $$6 ~ /^rw(,|$$)/ && $$4 !~ /^\\/share\\// {ok=1} END {exit !ok}' /proc/self/mountinfo || fail\ntest -w /data || fail\n# Keep the witness outside user data. Never initialize a replacement directory.\ntest ! -L /data/.vos-volume-id || fail\nif test -f /vos-check/id; then\n  test -s /vos-check/id && test -f /data/.vos-volume-id && test \"$$(cat /vos-check/id)\" = \"$$(cat /data/.vos-volume-id)\" || fail\nelse\n  if test ! -e /data/.vos-volume-id; then\n    (set -C; cat /proc/sys/kernel/random/uuid > /data/.vos-volume-id) || fail\n  fi\n  test -s /data/.vos-volume-id || fail\n  cp /data/.vos-volume-id /vos-check/new && mv /vos-check/new /vos-check/id || fail\nfi\nexec \"$$@\"\n",
+        "storage-check"
+      ],
+      "command": [
+        "/opt/v-yue2/v-yue2-gateway"
+      ]
     },
     "v-yue2-amd-without-cuda": {
       "image": "${VYUE2_AMD_IMAGE}",
@@ -103,7 +129,23 @@
         "STUDIO_TELEMETRY": "0"
       },
       "volumes": [
-        "${VOS_APP_STORAGE_PATH}/data:/data",
+        {
+          "type": "bind",
+          "source": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "target": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${VOS_APP_STORAGE_PATH}/data",
+          "target": "/data",
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        "storage-check:/vos-check",
         "${MODEL_HUB_SHARED_MODELS_PATH:-/data/vos_workspace/model_hub}:/modelhub:ro"
       ],
       "healthcheck": {
@@ -133,7 +175,17 @@
       ],
       "cpus": 8,
       "mem_limit": "32g",
-      "memswap_limit": "32g"
+      "memswap_limit": "32g",
+      "pull_policy": "missing",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "fail() { echo 'VOS storage not ready: check the original data mount' >&2; exit 1; }\n# Reject read-only mounts and an unmounted /share on the root filesystem.\nawk '$$5 == \"/data\" && $$6 ~ /^rw(,|$$)/ && $$4 !~ /^\\/share\\// {ok=1} END {exit !ok}' /proc/self/mountinfo || fail\ntest -w /data || fail\n# Keep the witness outside user data. Never initialize a replacement directory.\ntest ! -L /data/.vos-volume-id || fail\nif test -f /vos-check/id; then\n  test -s /vos-check/id && test -f /data/.vos-volume-id && test \"$$(cat /vos-check/id)\" = \"$$(cat /data/.vos-volume-id)\" || fail\nelse\n  if test ! -e /data/.vos-volume-id; then\n    (set -C; cat /proc/sys/kernel/random/uuid > /data/.vos-volume-id) || fail\n  fi\n  test -s /data/.vos-volume-id || fail\n  cp /data/.vos-volume-id /vos-check/new && mv /vos-check/new /vos-check/id || fail\nfi\nexec \"$$@\"\n",
+        "storage-check"
+      ],
+      "command": [
+        "/opt/v-yue2/v-yue2-gateway"
+      ]
     },
     "v-yue2-arm": {
       "image": "${VYUE2_ARM_CUDA_IMAGE}",
@@ -171,7 +223,23 @@
         "NVIDIA_DRIVER_CAPABILITIES": "compute,utility"
       },
       "volumes": [
-        "${VOS_APP_STORAGE_PATH}/data:/data",
+        {
+          "type": "bind",
+          "source": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "target": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${VOS_APP_STORAGE_PATH}/data",
+          "target": "/data",
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        "storage-check:/vos-check",
         "${MODEL_HUB_SHARED_MODELS_PATH:-/data/vos_workspace/model_hub}:/modelhub:ro"
       ],
       "healthcheck": {
@@ -202,7 +270,17 @@
       "runtime": "nvidia",
       "cpus": 8,
       "mem_limit": "32g",
-      "memswap_limit": "32g"
+      "memswap_limit": "32g",
+      "pull_policy": "missing",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "fail() { echo 'VOS storage not ready: check the original data mount' >&2; exit 1; }\n# Reject read-only mounts and an unmounted /share on the root filesystem.\nawk '$$5 == \"/data\" && $$6 ~ /^rw(,|$$)/ && $$4 !~ /^\\/share\\// {ok=1} END {exit !ok}' /proc/self/mountinfo || fail\ntest -w /data || fail\n# Keep the witness outside user data. Never initialize a replacement directory.\ntest ! -L /data/.vos-volume-id || fail\nif test -f /vos-check/id; then\n  test -s /vos-check/id && test -f /data/.vos-volume-id && test \"$$(cat /vos-check/id)\" = \"$$(cat /data/.vos-volume-id)\" || fail\nelse\n  if test ! -e /data/.vos-volume-id; then\n    (set -C; cat /proc/sys/kernel/random/uuid > /data/.vos-volume-id) || fail\n  fi\n  test -s /data/.vos-volume-id || fail\n  cp /data/.vos-volume-id /vos-check/new && mv /vos-check/new /vos-check/id || fail\nfi\nexec \"$$@\"\n",
+        "storage-check"
+      ],
+      "command": [
+        "/opt/v-yue2/v-yue2-gateway"
+      ]
     },
     "v-yue2-arm-without-cuda": {
       "image": "${VYUE2_ARM_IMAGE}",
@@ -238,7 +316,23 @@
         "STUDIO_TELEMETRY": "0"
       },
       "volumes": [
-        "${VOS_APP_STORAGE_PATH}/data:/data",
+        {
+          "type": "bind",
+          "source": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "target": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${VOS_APP_STORAGE_PATH}/data",
+          "target": "/data",
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        "storage-check:/vos-check",
         "${MODEL_HUB_SHARED_MODELS_PATH:-/data/vos_workspace/model_hub}:/modelhub:ro"
       ],
       "healthcheck": {
@@ -268,7 +362,17 @@
       ],
       "cpus": 8,
       "mem_limit": "32g",
-      "memswap_limit": "32g"
+      "memswap_limit": "32g",
+      "pull_policy": "missing",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "fail() { echo 'VOS storage not ready: check the original data mount' >&2; exit 1; }\n# Reject read-only mounts and an unmounted /share on the root filesystem.\nawk '$$5 == \"/data\" && $$6 ~ /^rw(,|$$)/ && $$4 !~ /^\\/share\\// {ok=1} END {exit !ok}' /proc/self/mountinfo || fail\ntest -w /data || fail\n# Keep the witness outside user data. Never initialize a replacement directory.\ntest ! -L /data/.vos-volume-id || fail\nif test -f /vos-check/id; then\n  test -s /vos-check/id && test -f /data/.vos-volume-id && test \"$$(cat /vos-check/id)\" = \"$$(cat /data/.vos-volume-id)\" || fail\nelse\n  if test ! -e /data/.vos-volume-id; then\n    (set -C; cat /proc/sys/kernel/random/uuid > /data/.vos-volume-id) || fail\n  fi\n  test -s /data/.vos-volume-id || fail\n  cp /data/.vos-volume-id /vos-check/new && mv /vos-check/new /vos-check/id || fail\nfi\nexec \"$$@\"\n",
+        "storage-check"
+      ],
+      "command": [
+        "/opt/v-yue2/v-yue2-gateway"
+      ]
     },
     "v-yue2-l4t": {
       "image": "${VYUE2_L4T_IMAGE}",
@@ -306,7 +410,23 @@
         "NVIDIA_DRIVER_CAPABILITIES": "compute,utility"
       },
       "volumes": [
-        "${VOS_APP_STORAGE_PATH}/data:/data",
+        {
+          "type": "bind",
+          "source": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "target": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${VOS_APP_STORAGE_PATH}/data",
+          "target": "/data",
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        "storage-check:/vos-check",
         "${MODEL_HUB_SHARED_MODELS_PATH:-/data/vos_workspace/model_hub}:/modelhub:ro"
       ],
       "healthcheck": {
@@ -337,7 +457,17 @@
       "runtime": "nvidia",
       "cpus": 8,
       "mem_limit": "32g",
-      "memswap_limit": "32g"
+      "memswap_limit": "32g",
+      "pull_policy": "missing",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "fail() { echo 'VOS storage not ready: check the original data mount' >&2; exit 1; }\n# Reject read-only mounts and an unmounted /share on the root filesystem.\nawk '$$5 == \"/data\" && $$6 ~ /^rw(,|$$)/ && $$4 !~ /^\\/share\\// {ok=1} END {exit !ok}' /proc/self/mountinfo || fail\ntest -w /data || fail\n# Keep the witness outside user data. Never initialize a replacement directory.\ntest ! -L /data/.vos-volume-id || fail\nif test -f /vos-check/id; then\n  test -s /vos-check/id && test -f /data/.vos-volume-id && test \"$$(cat /vos-check/id)\" = \"$$(cat /data/.vos-volume-id)\" || fail\nelse\n  if test ! -e /data/.vos-volume-id; then\n    (set -C; cat /proc/sys/kernel/random/uuid > /data/.vos-volume-id) || fail\n  fi\n  test -s /data/.vos-volume-id || fail\n  cp /data/.vos-volume-id /vos-check/new && mv /vos-check/new /vos-check/id || fail\nfi\nexec \"$$@\"\n",
+        "storage-check"
+      ],
+      "command": [
+        "/opt/v-yue2/v-yue2-gateway"
+      ]
     },
     "v-yue2-thor-spark": {
       "image": "${VYUE2_THOR_IMAGE}",
@@ -376,7 +506,23 @@
         "NVIDIA_DRIVER_CAPABILITIES": "compute,utility"
       },
       "volumes": [
-        "${VOS_APP_STORAGE_PATH}/data:/data",
+        {
+          "type": "bind",
+          "source": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "target": "/var/run/vos/apps/com.ictrek.v-yue2",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${VOS_APP_STORAGE_PATH}/data",
+          "target": "/data",
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        "storage-check:/vos-check",
         "${MODEL_HUB_SHARED_MODELS_PATH:-/data/vos_workspace/model_hub}:/modelhub:ro"
       ],
       "healthcheck": {
@@ -407,12 +553,25 @@
       "runtime": "nvidia",
       "cpus": 8,
       "mem_limit": "32g",
-      "memswap_limit": "32g"
+      "memswap_limit": "32g",
+      "pull_policy": "missing",
+      "entrypoint": [
+        "/bin/sh",
+        "-ec",
+        "fail() { echo 'VOS storage not ready: check the original data mount' >&2; exit 1; }\n# Reject read-only mounts and an unmounted /share on the root filesystem.\nawk '$$5 == \"/data\" && $$6 ~ /^rw(,|$$)/ && $$4 !~ /^\\/share\\// {ok=1} END {exit !ok}' /proc/self/mountinfo || fail\ntest -w /data || fail\n# Keep the witness outside user data. Never initialize a replacement directory.\ntest ! -L /data/.vos-volume-id || fail\nif test -f /vos-check/id; then\n  test -s /vos-check/id && test -f /data/.vos-volume-id && test \"$$(cat /vos-check/id)\" = \"$$(cat /data/.vos-volume-id)\" || fail\nelse\n  if test ! -e /data/.vos-volume-id; then\n    (set -C; cat /proc/sys/kernel/random/uuid > /data/.vos-volume-id) || fail\n  fi\n  test -s /data/.vos-volume-id || fail\n  cp /data/.vos-volume-id /vos-check/new && mv /vos-check/new /vos-check/id || fail\nfi\nexec \"$$@\"\n",
+        "storage-check"
+      ],
+      "command": [
+        "/opt/v-yue2/v-yue2-gateway"
+      ]
     }
   },
   "networks": {
     "vos_default": {
       "external": true
     }
+  },
+  "volumes": {
+    "storage-check": {}
   }
 }

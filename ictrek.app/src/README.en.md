@@ -15,3 +15,7 @@ Prepare models selects the recommended local files and downloads through V-Sched
 ## Local compute admission
 
 Native jobs start only after V-Scheduler grants a resource permit, respecting priority, budgets and stop requests. Resources return only after native exit and model unloading. Uncalibrated hardware, model sets and inputs are rejected. External cloud models pass through V-Scheduler without local compute permits while retaining user authorization and model visibility checks. See the project README for current calibration coverage; downloaded files do not authorize computation.
+
+## Offline startup and storage
+
+Offline startup requires cached images for the selected platform and the original writable storage. The app recreates its temporary runtime directory. Keep the hidden .vos-volume-id file with the data. If the log shows VOS storage not ready, restore the original mount and marker before enabling the app again. Online features still require connectivity. APIs, ports and authentication are unchanged.

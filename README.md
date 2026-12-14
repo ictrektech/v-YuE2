@@ -44,3 +44,9 @@ VOS 的歌曲完成后会回收原生计算进程及权重。音频和其他无�
 The VOS sidebar API guide documents user Bearer/cookie authentication, license consent, provider configuration through V-Scheduler, calibrated jobs, cancellation and task-priority limits. [English reference](ictrek.app/docs/api-reference.en.md) and [中文参考](ictrek.app/docs/api-reference.zh.md) include all203 named native HTTP operations and214 serde declarations, subject to explicit VOS restrictions. Desktop MCP is refused in VOS; do not advertise it as a VOS endpoint. `python3 scripts/generate-api-reference.py` regenerates the source catalogue only; Python is not part of the application runtime. Documentation ships with the next application release; this task publishes no v-YuE2 image.
 
 VOS 侧栏 API 文档区分可用的用户HTTP接口、桌面限制、模型许可、调度绑定和真实任务优先级支持。目录由实际Rust路由/serde字段生成，不把目录存在当作VOS放行。文档源码随下次发版进入应用，本轮不发布镜像。
+
+## VOS offline startup / 离线启动
+
+离线启动需要本机已缓存所选平台的镜像，且原存储已挂载并可写。应用会自动重建临时运行目录。请保留数据中的隐藏文件 .vos-volume-id。若日志出现 VOS storage not ready，请恢复原存储和标记后重新启用应用。离线时依赖外网的功能仍需联网。API、端口和认证方式保持不变。
+
+Offline startup requires cached images for the selected platform and the original writable storage. The app recreates its temporary runtime directory. Keep the hidden .vos-volume-id file with the data. If the log shows VOS storage not ready, restore the original mount and marker before enabling the app again. Online features still require connectivity. APIs, ports and authentication are unchanged.
