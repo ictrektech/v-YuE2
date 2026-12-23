@@ -1,4 +1,16 @@
 #!/bin/bash
+# VAI build notification (managed by vai/apps/tools/build-notify)
+if [[ "${BASH_SOURCE[0]}" == "$0" && -z "${GITHUB_ACTIONS:-}${VAI_BUILD_ACTIVE:-}" ]]; then
+  _vai_notify="$(dirname "${BASH_SOURCE[0]}")/../.github/vai_notify.py"
+  case " $* " in
+    *" --help "*|*" -h "*|*" --list "*|*" --dry-run "*|*" --no-feishu "*) ;;
+    *) if [[ -f "$_vai_notify" ]] && command -v python3 >/dev/null; then
+         exec python3 -I "$_vai_notify" "$BASH" "$0" "$@"
+       fi ;;
+  esac
+  unset _vai_notify
+fi
+# End VAI build notification
 # The Linux x86-64 .deb and AppImage, built on this machine in an Ubuntu 22.04 container (glibc 2.35, so they run there and on anything newer; Docker under WSL on
 # Windows) from the committed HEAD. Only the .dmg is built on GitHub (release-unix.yml): there is no Mac here.
 #   scripts/build-linux-docker.sh <output folder> [cache folder]
